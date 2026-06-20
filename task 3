@@ -1,0 +1,29 @@
+#Simple Movie Recommendation System
+
+movies = {
+    "Bombay":["Love","Romance",],
+    "Sakhi": ["Love","Romance"],
+    "Bahubali":["Action","Drama"],
+    "Iron Man": ["Action","Sci-Fi"],
+    "Ee Nagaraniki Emaindi": ["comedy","Drama"],
+    "Anand": ["Love","Romance"],
+    "Paagal": ["Romance","Comedy"]
+
+}
+movie_name = input("Enter a movie name:")
+
+if movie_name in movies:
+   selected_genres = movies[movie_name]
+   recommendations = []
+
+   for movie, genres in movies.items():
+       if movie != movie_name:
+          common = set(selected_genres) & set(genres)
+          if len(common) > 0:
+             recommendations.append(movie)
+
+   print("\nRecommended Movies:")
+   for movie in recommendations:
+       print(movie)
+else:
+  print("Movie not found in the database.")

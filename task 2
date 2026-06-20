@@ -1,0 +1,35 @@
+from PIL import Image
+from transformers import BlipProcessor, BlipForConditionalGeneration
+import matplotlib.pyplot as plt
+
+# Load image
+image = Image.open("dog image.jpg")
+
+# Display image
+plt.imshow(image)
+plt.axis("off")
+plt.show()
+
+# Load BLIP processor and model
+processor = BlipProcessor.from_pretrained(
+    "Salesforce/blip-image-captioning-base"
+)
+
+model = BlipForConditionalGeneration.from_pretrained(
+    "Salesforce/blip-image-captioning-base"
+)
+
+# Process image
+inputs = processor(image, return_tensors="pt")
+
+# Generate caption
+output = model.generate(**inputs)
+
+# Decode caption
+caption = processor.decode(
+    output[0],
+    skip_special_tokens=True
+)
+
+# Print caption
+print("Generated Caption:", caption)
